@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Interativo Completo</title>
+    
+    <!-- ESTILO (CSS) -->
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary-color: #007bff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1e1e24;
+            --text-color: #f4f4f9;
+            --card-bg: #2a2a35;
+            --primary-color: #3792ff;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ESTRUTURA (HTML) -->
+    <header>
+        <h1>Meu Website</h1>
+        <button id="theme-toggle">Alternar Tema</button>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Código Unificado</h2>
+            <p>O HTML, CSS e JavaScript agora estão rodando juntos a partir de um único arquivo.</p>
+            <button id="cta-btn">Clique Aqui</button>
+            <p id="message" class="hidden">Obrigado por interagir com o site! 🎉</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Meu Site - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- COMPORTAMENTO (JAVASCRIPT) -->
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const ctaBtn = document.getElementById('cta-btn');
+        const message = document.getElementById('message');
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        ctaBtn.addEventListener('click', () => {
+            message.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
